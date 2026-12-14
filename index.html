@@ -28,6 +28,9 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1325f2;border
 <div class="modal" id="modal"><div class="box"><h2 id="modalTitle">Игра</h2><div class="hint">Демо-режим: используются только виртуальные очки, без денежных ставок.</div><div class="result" id="result">🎲</div><div id="gameText">Нажми «Играть»</div><button class="action" id="play" onclick="playGame()">Играть · 10 💎</button><button class="action secondary" onclick="closeModal()">Назад в каталог</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
+  if (window.vkBridge) {
+  window.vkBridge.send('VKWebAppInit');
+}
 const games=[
 ['Sweet Bonanza','🍭','#ff4da6','#43116f','Популярные'],['Crazy Time','🎡','#1599ff','#123b86','Удача'],['Краш','🚀','#812cff','#24105e','Популярные'],
 ['Кейсы','🧰','#ffb22e','#7c1c24','Все'],['Christmas Big Bass','🐟','#11d6f0','#06538c','Популярные'],['Кирка','⛏️','#f3a342','#493016','Все'],
