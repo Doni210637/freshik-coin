@@ -41,14 +41,25 @@ const games=[
 ['Tower','🗼','#57aaff','#182b71','Удача'],['Перелёт','✈️','#55d7ff','#153d88','Все'],['Шарик','🎈','#ff3c95','#87134b','Все'],
 ['Через дорогу','🕹️','#ffb72c','#6a2915','Все'],['Больше/меньше','🃏','#36baff','#173f91','Удача'],['Стройка','🧱','#ff8a45','#61225a','Все'],
 ['Cups','🥤','#21e8a4','#075b43','Все'],['Wheel','🎡','#edb34b','#4a1c16','Удача'],['Dice','🎲','#ff8536','#70221c','Удача'],['Dice Wheel','🎯','#3fd7ff','#123b8d','Удача'],['Le Bandit','🦝','#c58b54','#3e2118','Все']];
-let balance=1000,chosen=null,filter='Все',recent=[];
+let balance=Number(localStorage.getItem('freshik_balance')) || 1000;
+let chosen=null,filter='Все',recent=[];
+document.getElementById('balance').textContent=balance;
 const grid=document.getElementById('grid');
 function render(){grid.innerHTML='';games.forEach((g,i)=>{if(filter==='Недавние'&&!recent.includes(i))return;if(filter==='Популярные'&&g[4]!=='Популярные')return;if(filter==='Удача'&&g[4]!=='Удача')return;let el=document.createElement('div');el.className='game';el.innerHTML=`${i%4===0?'<span class="tag">ХИТ</span>':''}<span class="online"><i></i>${(i%3)+1}</span><div class="art" style="--glow:${g[2]};--art1:${g[2]};--art2:${g[3]}"><span class="emoji">${g[1]}</span></div><div class="game-name">${g[0]}</div>`;el.onclick=()=>openGame(i);grid.appendChild(el)})}
 function filterGames(f,b){filter=f;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('heading').textContent=f==='Все'?'Игры':f;render()}
 function openGame(i){chosen=i;recent=[i,...recent.filter(x=>x!==i)].slice(0,8);document.getElementById('modalTitle').textContent=games[i][0];document.getElementById('result').textContent=games[i][1];document.getElementById('gameText').textContent='Попробуй сыграть на виртуальные очки!';document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show');if(filter==='Недавние')render()}
-function playGame(){if(balance<10){document.getElementById('gameText').textContent='Не хватает виртуальных очков. Нажми + для демо-бонуса.';return}balance-=10;let win=Math.random()<.48?Math.floor(10+Math.random()*40):0;balance+=win;document.getElementById('balance').textContent=balance;document.getElementById('result').textContent=win?'💎':'😅';document.getElementById('gameText').textContent=win?'Удача! Ты получил '+win+' виртуальных очков.':'В этот раз без выигрыша. Попробуй ещё!';document.getElementById('play').textContent='Ещё раз · 10 💎'}
-function bonus(){balance+=100;document.getElementById('balance').textContent=balance;navToast('+100 виртуальных 💎')}
+function playGame(){
+  document.getElementById('result').textContent='🎮';
+  document.getElementById('gameText').textContent='Демо-режим. Виртуальные очки не списываются.';
+  document.getElementById('play').textContent='Играть бесплатно';
+}
+function bonus(){
+  balance+=100;
+  localStorage.setItem('freshik_balance',balance);
+  document.getElementById('balance').textContent=balance;localStorage.setItem('freshik_balance',balance);
+  navToast('+100 виртуальных 💎');
+}
 function navToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1600)}
 render();
 </script></body></html>
