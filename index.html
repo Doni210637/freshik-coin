@@ -100,8 +100,11 @@ nav b{font-size:22px}
 </div>
 </section>
 <div class="toast" id="toast2"></div>
-
+<script src="https://unpkg.com/@vkontakte/vk-bridge@2.5.1/dist/browser.min.js"></script>
 <script>
+  if (window.vkBridge) {
+  vkBridge.send('VKWebAppInit');
+}
 const games=[
 ['Sweet Bonanza','🍭','#ff4da6','#43116f','Популярные'],['Crazy Time','🎡','#1599ff','#123b86','Удача'],['Краш','🚀','#812cff','#24105e','Популярные'],
 ['Кейсы','🧰','#ffb22e','#7c1c24','Все'],['Christmas Big Bass','🐟','#11d6f0','#06538c','Популярные'],['Кирка','⛏️','#f3a342','#493016','Все'],
