@@ -117,7 +117,7 @@ const games=[
 ['Cups','🥤','#21e8a4','#075b43','Все'],['Wheel','🎡','#edb34b','#4a1c16','Удача'],['Dice','🎲','#ff8536','#70221c','Удача'],['Dice Wheel','🎯','#3fd7ff','#123b8d','Удача'],['Le Bandit','🦝','#c58b54','#3e2118','Все']
 ];
 let balance=Number(localStorage.getItem('freshik_balance'));
-if(!Number.isFinite(balance)||balance<0)balance=1000;
+if(!Number.isFinite(balance)||balance<=0)balance=1000;
 let filter='Все',recent=[];
 const $=id=>document.getElementById(id);
 function saveBalance(){localStorage.setItem('freshik_balance',String(balance));$('balance').textContent=balance;$('crazyBalance').textContent=balance}
