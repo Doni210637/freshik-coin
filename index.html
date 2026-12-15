@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -10,6 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#17254a,#070b18 55%);color:var(--text);font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 button,input{font:inherit}
+button{cursor:pointer}
 header{position:sticky;top:0;z-index:5;background:#0b1122ed;border-bottom:1px solid var(--line);padding:13px 15px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .logo{font-size:22px;font-weight:900;letter-spacing:-1px}.logo span{color:#69aaff}
@@ -28,7 +28,7 @@ main{padding:8px 13px 100px}.section-title{font-size:22px;margin:12px 3px 14px;f
 nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1325f2;border-top:1px solid #293958;display:flex;justify-content:space-around;padding:10px 4px max(10px,env(safe-area-inset-bottom))}
 nav button{background:none;border:0;color:#8490af;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}
 nav b{font-size:22px}
-.toast{position:fixed;top:85px;left:50%;transform:translateX(-50%);z-index:30;background:#202d4b;border:1px solid #43577d;padding:10px 16px;border-radius:18px;display:none}
+.toast{position:fixed;top:85px;left:50%;transform:translateX(-50%);z-index:40;background:#202d4b;border:1px solid #43577d;padding:10px 16px;border-radius:18px;display:none;max-width:90%;text-align:center}
 #crazyScreen{display:none;position:fixed;inset:0;z-index:20;overflow-y:auto;background:radial-gradient(ellipse at top,#26366c,#090d1c 60%);padding:env(safe-area-inset-top) 13px env(safe-area-inset-bottom)}
 #crazyScreen.show{display:block}
 .crazyHead{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
@@ -54,7 +54,40 @@ nav b{font-size:22px}
 #roundMessage{text-align:center;color:#ffe27b;font-weight:900;min-height:24px;margin:10px 0}
 .small{color:#9eabc8;font-size:11px;line-height:1.5;text-align:center;margin-top:12px}
 #resultBox{display:none;text-align:center;padding:12px;border-radius:13px;background:#202d4b;margin-top:10px}
+
+/* SWEET BONANZA */
+#sweetScreen{display:none;position:fixed;inset:0;z-index:21;overflow-y:auto;overscroll-behavior:contain;background:#241044;padding:env(safe-area-inset-top) 10px max(24px,env(safe-area-inset-bottom));}
+#sweetScreen.show{display:block}
+.sweet-bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 5%,#ffb9e8 0,#a34bd1 38%,#35115e 76%,#170b36 100%)}
+.sweet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0 5px}
+.sweet-title{font-size:clamp(21px,6vw,31px);font-weight:1000;letter-spacing:-1px;text-align:center;color:#fff4a8;text-shadow:0 3px 0 #a32988,0 6px 0 #64145e,0 8px 18px #27052d}
+.sweet-balance{white-space:nowrap;background:#25113fdd;border:1px solid #ffcaef77;border-radius:22px;padding:8px 10px;font-weight:900}
+.sweet-subtitle{text-align:center;color:#fff0ff;font-size:12px;margin:2px 0 10px;text-shadow:0 1px 4px #4c1766}
+.sweet-board-wrap{max-width:560px;margin:0 auto;padding:7px;border:3px dashed #fff3f4;border-radius:20px;background:linear-gradient(145deg,#fff8,#ffcae5aa);box-shadow:0 8px 24px #22052d88,inset 0 0 0 3px #e83c9c}
+.sweet-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;aspect-ratio:6/5;background:#fff8f4;border-radius:12px;padding:5px;overflow:hidden}
+.sweet-cell{display:grid;place-items:center;min-width:0;min-height:0;border-radius:11px;background:linear-gradient(145deg,#fff,#f8d9f0);box-shadow:inset 0 -3px 0 #d9a3d0,0 2px 3px #60245c33;font-size:clamp(27px,8.2vw,48px);text-shadow:0 3px 3px #5b155544;transition:transform .18s,opacity .18s;user-select:none}
+.sweet-cell.win{animation:pop .42s ease-in-out infinite alternate;filter:brightness(1.2);background:#fff49d}
+@keyframes pop{to{transform:scale(.84) rotate(8deg)}}
+.sweet-info{max-width:560px;margin:10px auto 0;background:#38134fdd;border:1px solid #ffb6e8aa;border-radius:16px;padding:10px;text-align:center;box-shadow:0 4px 14px #22052d66}
+.sweet-win{font-size:clamp(19px,5vw,27px);font-weight:1000;color:#fff29b;text-shadow:0 2px 6px #9b2478;min-height:30px}
+.sweet-message{font-size:12px;color:#ffe6fa;min-height:18px;margin-top:3px}
+.sweet-controls{max-width:560px;margin:10px auto 0;background:#35134ddd;border:1px solid #ffb6e877;border-radius:17px;padding:11px}
+.sweet-bet-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sweet-bet-row strong{font-size:13px}
+.sweet-bet-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.sweet-bet-buttons button,.sweet-action{border:1px solid #ffc9ee88;background:#67266f;color:white;border-radius:10px;padding:8px 11px;font-weight:900}
+.sweet-bet-buttons button.active{background:linear-gradient(135deg,#ffcf3f,#ff6b9f);color:#541447;border-color:#fff1a8}
+.sweet-spin{display:block;width:100%;margin-top:11px;border:0;border-radius:15px;padding:14px;background:linear-gradient(110deg,#ffdf42,#ff9c27 48%,#ff4e9b);color:#5c174e;font-size:20px;font-weight:1000;box-shadow:0 5px 0 #a52c71,0 8px 14px #16052266;text-shadow:0 1px #fff8}
+.sweet-spin:disabled{opacity:.55;filter:grayscale(.4)}
+.sweet-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;color:#ffe6fa;font-size:12px}
+.sweet-auto{display:flex;align-items:center;gap:6px}
+.sweet-auto input{accent-color:#ffb52e;width:18px;height:18px}
+.sweet-note{max-width:560px;margin:12px auto;color:#f8d9f2;font-size:10px;line-height:1.45;text-align:center;opacity:.85}
+.sweet-payout{max-width:560px;margin:10px auto 0;color:#fff0fb;font-size:11px;text-align:center}
+.sweet-payout summary{cursor:pointer;padding:8px;background:#35134ddd;border-radius:12px}
+.sweet-payout p{line-height:1.6}
 @media(min-width:650px){.betGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:370px){.grid{gap:7px}.sweet-cell{font-size:25px}.sweet-bet-buttons button{padding:7px 8px}}
 </style>
 </head>
 <body>
@@ -75,6 +108,36 @@ nav b{font-size:22px}
 </nav>
 <div class="toast" id="toast"></div>
 
+<section id="sweetScreen" aria-label="Sweet Bonanza">
+<div class="sweet-bg"></div>
+<div class="sweet-head">
+<button class="back" onclick="closeSweet()">← Каталог</button>
+<div class="sweet-title">SWEET BONANZA</div>
+<div class="sweet-balance">💎 <span id="sweetBalance">1000</span></div>
+</div>
+<div class="sweet-subtitle">Собирай 8 и более одинаковых символов в любом месте поля</div>
+<div class="sweet-board-wrap"><div class="sweet-board" id="sweetBoard" aria-label="Игровое поле 6 на 5"></div></div>
+<div class="sweet-info">
+<div class="sweet-win" id="sweetWin">🍬 Удачи!</div>
+<div class="sweet-message" id="sweetMessage">Выбери ставку и нажми «КРУТИТЬ»</div>
+</div>
+<div class="sweet-controls">
+<div class="sweet-bet-row"><strong>СТАВКА ЗА ИГРУ</strong><strong id="sweetBetLabel">10 💎</strong></div>
+<div class="sweet-bet-row" style="margin-top:9px">
+<div class="sweet-bet-buttons" id="sweetBetButtons">
+<button data-bet="10" class="active">10</button><button data-bet="25">25</button><button data-bet="50">50</button><button data-bet="100">100</button><button data-bet="250">250</button>
+</div>
+</div>
+<button class="sweet-spin" id="sweetSpin" onclick="spinSweet()">🍭 КРУТИТЬ</button>
+<div class="sweet-bottom">
+<span>Выигрыш: <b id="sweetLastWin">0 💎</b></span>
+<label class="sweet-auto"><input type="checkbox" id="sweetAuto"> Автоигра</label>
+</div>
+</div>
+<details class="sweet-payout"><summary>Таблица выплат и правила</summary><p>8–9 символов: ×2 ставки · 10–11: ×3 · 12–14: ×5 · 15–17: ×8 · 18+: ×12. Выплаты начисляются за каждый выигрышный символ. После удаления символов поле заполняется заново, и комбинации проверяются повторно. В раунде может выпасть случайный множитель ×2, ×3 или ×5.</p></details>
+<div class="sweet-note">Игра использует только виртуальные Freshik Coin. Результаты генерируются локально в браузере; это развлекательная механика, а не реальные денежные ставки.</div>
+</section>
+
 <section id="crazyScreen">
 <div class="crazyHead">
 <button class="back" onclick="closeCrazy()">← Каталог</button>
@@ -86,25 +149,21 @@ nav b{font-size:22px}
 <div id="timer">10</div>
 </div>
 <div class="wheelWrap">
-<div class="pointer"></div>
-<div class="wheel" id="wheel"></div>
-<div class="hub">🎡</div>
+<div class="pointer"></div><div class="wheel" id="wheel"></div><div class="hub">🎡</div>
 </div>
 <div class="betPanel">
 <div class="panelTitle">Сделайте ставки 💎</div>
 <div class="betGrid" id="betGrid"></div>
 <div class="betInfo"><span>Ваши ставки:</span><strong id="totalBet">0 💎</strong></div>
-<div id="roundMessage">Выберите сектор и укажите сумму</div>
-<div id="resultBox"></div>
+<div id="roundMessage">Выберите сектор и укажите сумму</div><div id="resultBox"></div>
 <div class="small">Минимальная ставка: 100 💎. Максимум на один сектор: 1 000 000 💎. Можно ставить на несколько секторов. После первой ставки начнётся отсчёт 10 секунд.</div>
 </div>
 </section>
 <div class="toast" id="toast2"></div>
+
 <script src="https://unpkg.com/@vkontakte/vk-bridge@2.5.1/dist/browser.min.js"></script>
 <script>
-  if (window.vkBridge) {
-  vkBridge.send('VKWebAppInit');
-}
+if(window.vkBridge){vkBridge.send('VKWebAppInit').catch(()=>{});}
 const games=[
 ['Sweet Bonanza','🍭','#ff4da6','#43116f','Популярные'],['Crazy Time','🎡','#1599ff','#123b86','Удача'],['Краш','🚀','#812cff','#24105e','Популярные'],
 ['Кейсы','🧰','#ffb22e','#7c1c24','Все'],['Christmas Big Bass','🐟','#11d6f0','#06538c','Популярные'],['Кирка','⛏️','#f3a342','#493016','Все'],
@@ -117,10 +176,10 @@ const games=[
 ['Cups','🥤','#21e8a4','#075b43','Все'],['Wheel','🎡','#edb34b','#4a1c16','Удача'],['Dice','🎲','#ff8536','#70221c','Удача'],['Dice Wheel','🎯','#3fd7ff','#123b8d','Удача'],['Le Bandit','🦝','#c58b54','#3e2118','Все']
 ];
 let balance=Number(localStorage.getItem('freshik_balance'));
-if(!Number.isFinite(balance)||balance<=0)balance=1000;
+if(!Number.isFinite(balance)||balance<0)balance=1000;
 let filter='Все',recent=[];
 const $=id=>document.getElementById(id);
-function saveBalance(){localStorage.setItem('freshik_balance',String(balance));$('balance').textContent=balance;$('crazyBalance').textContent=balance}
+function saveBalance(){localStorage.setItem('freshik_balance',String(balance));$('balance').textContent=balance.toLocaleString('ru-RU');$('crazyBalance').textContent=balance.toLocaleString('ru-RU');$('sweetBalance').textContent=balance.toLocaleString('ru-RU');}
 function render(){
 $('grid').innerHTML='';
 games.forEach((g,i)=>{
@@ -136,122 +195,133 @@ function filterGames(f,b){filter=f;document.querySelectorAll('.tab').forEach(x=>
 function openGame(i){
 recent=[i,...recent.filter(x=>x!==i)].slice(0,8);
 if(games[i][0]==='Crazy Time'){openCrazy();return}
+if(games[i][0]==='Sweet Bonanza'){openSweet();return}
 navToast('Демо-режим: '+games[i][0]);
 }
 function navToast(t){let el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',1600)}
-const sectorDefs=[
-{name:'1',count:21,color:'#258cff',mult:2},
-{name:'2',count:13,color:'#e84262',mult:3},
-{name:'5',count:7,color:'#8b48d8',mult:6},
-{name:'10',count:4,color:'#24b8a2',mult:11},
-{name:'COIN FLIP',count:4,color:'#e6a52c',bonus:true},
-{name:'CASH HUNT',count:2,color:'#ec6940',bonus:true},
-{name:'PACHINKO',count:2,color:'#38a9e8',bonus:true},
-{name:'CRAZY TIME',count:1,color:'#e83c9d',bonus:true}
+
+/* SWEET BONANZA GAME ENGINE */
+const sweetSymbols=[
+{e:'🍌',name:'Банан',weight:13},{e:'🍇',name:'Виноград',weight:13},{e:'🍎',name:'Яблоко',weight:13},
+{e:'🍉',name:'Арбуз',weight:12},{e:'🍓',name:'Клубника',weight:12},{e:'🍍',name:'Ананас',weight:11},
+{e:'🍑',name:'Персик',weight:10},{e:'💜',name:'Конфета',weight:9},{e:'🍬',name:'Леденец',weight:7}
 ];
-let sectors=[];
-sectorDefs.forEach(d=>{for(let i=0;i<d.count;i++)sectors.push({...d})});
+let sweetBet=10,sweetBusy=false,sweetAutoTimer=null,sweetAutoCount=0;
+function weightedSymbol(){
+let total=sweetSymbols.reduce((s,x)=>s+x.weight,0),r=Math.random()*total;
+for(const x of sweetSymbols){r-=x.weight;if(r<0)return x;}
+return sweetSymbols[0];
+}
+function makeSweetGrid(){return Array.from({length:30},()=>weightedSymbol());}
+function drawSweetGrid(grid,winning=new Set()){
+$('sweetBoard').innerHTML='';
+grid.forEach((s,i)=>{
+const cell=document.createElement('div');cell.className='sweet-cell'+(winning.has(i)?' win':'');cell.textContent=s.e;cell.setAttribute('aria-label',s.name);$('sweetBoard').appendChild(cell);
+});
+}
+function openSweet(){
+$('sweetScreen').classList.add('show');
+drawSweetGrid(makeSweetGrid());
+$('sweetMessage').textContent='Собери 8 одинаковых символов или больше!';
+saveBalance();
+}
+function closeSweet(){
+stopSweetAuto();
+if(sweetBusy){navToast('Дождись завершения вращения');return;}
+$('sweetScreen').classList.remove('show');
+}
+function setSweetBet(value){
+sweetBet=value;
+document.querySelectorAll('[data-bet]').forEach(b=>b.classList.toggle('active',Number(b.dataset.bet)===value));
+$('sweetBetLabel').textContent=value.toLocaleString('ru-RU')+' 💎';
+}
+document.querySelectorAll('[data-bet]').forEach(b=>b.addEventListener('click',()=>setSweetBet(Number(b.dataset.bet))));
+function getWinningGroups(grid){
+const counts={};grid.forEach((s,i)=>{counts[s.e]??=[];counts[s.e].push(i);});
+return Object.entries(counts).filter(([emoji,ids])=>ids.length>=8).map(([emoji,ids])=>({emoji,ids}));
+}
+function sweetPayout(count,bet){
+if(count>=18)return bet*12;
+if(count>=15)return bet*8;
+if(count>=12)return bet*5;
+if(count>=10)return bet*3;
+return bet*2;
+}
+function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+async function spinSweet(){
+if(sweetBusy)return;
+if(balance<sweetBet){navToast('Недостаточно Freshik Coin для этой ставки');stopSweetAuto();return;}
+sweetBusy=true;$('sweetSpin').disabled=true;$('sweetWin').textContent='🍭 Крутим!';$('sweetMessage').textContent='Символы падают…';
+balance-=sweetBet;saveBalance();$('sweetLastWin').textContent='0 💎';
+let grid=makeSweetGrid();drawSweetGrid(grid);await sleep(550);
+let totalWin=0,steps=0,allWins=[];
+while(steps<8){
+const groups=getWinningGroups(grid);
+if(!groups.length)break;
+const winners=new Set();let stepWin=0;
+groups.forEach(g=>{g.ids.forEach(i=>winners.add(i));stepWin+=sweetPayout(g.ids.length,sweetBet);});
+const multiplier=Math.random()<0.12?(Math.random()<0.65?2:3):1;
+stepWin*=multiplier;totalWin+=stepWin;allWins.push({stepWin,multiplier});
+drawSweetGrid(grid,winners);
+$('sweetWin').textContent='+'+stepWin.toLocaleString('ru-RU')+' 💎'+(multiplier>1?'  ×'+multiplier:'');
+$('sweetMessage').textContent='Комбинация найдена! '+groups.map(g=>g.emoji+' ×'+g.ids.length).join(' · ');
+await sleep(650);
+grid=grid.map((s,i)=>winners.has(i)?null:s);
+const remaining=grid.filter(Boolean);
+grid=Array.from({length:30-remaining.length},()=>weightedSymbol()).concat(remaining);
+drawSweetGrid(grid);await sleep(350);steps++;
+}
+balance+=totalWin;saveBalance();
+$('sweetLastWin').textContent=totalWin.toLocaleString('ru-RU')+' 💎';
+$('sweetWin').textContent=totalWin>0?'ВЫИГРЫШ '+totalWin.toLocaleString('ru-RU')+' 💎':'В следующий раз повезёт!';
+$('sweetMessage').textContent=totalWin>0?'Каскадных комбинаций: '+allWins.length+' · Итоговый выигрыш начислен.':'Комбинаций 8+ не выпало. Попробуй ещё раз!';
+sweetBusy=false;$('sweetSpin').disabled=false;
+if($('sweetAuto').checked&&balance>=sweetBet&&$('sweetScreen').classList.contains('show')){
+sweetAutoTimer=setTimeout(()=>{if($('sweetAuto').checked)spinSweet();},900);
+}else if($('sweetAuto').checked&&balance<sweetBet){$('sweetAuto').checked=false;navToast('Автоигра остановлена: недостаточно монет');}
+}
+function stopSweetAuto(){if(sweetAutoTimer)clearTimeout(sweetAutoTimer);sweetAutoTimer=null;$('sweetAuto').checked=false;}
+$('sweetAuto').addEventListener('change',()=>{if(!$('sweetAuto').checked){stopSweetAuto();return;}if(!sweetBusy)spinSweet();});
+
+/* CRAZY TIME GAME */
+const sectorDefs=[
+{name:'1',count:21,color:'#258cff',mult:2},{name:'2',count:13,color:'#e84262',mult:3},{name:'5',count:7,color:'#8b48d8',mult:6},{name:'10',count:4,color:'#24b8a2',mult:11},
+{name:'COIN FLIP',count:4,color:'#e6a52c',bonus:true},{name:'CASH HUNT',count:2,color:'#ec6940',bonus:true},{name:'PACHINKO',count:2,color:'#38a9e8',bonus:true},{name:'CRAZY TIME',count:1,color:'#e83c9d',bonus:true}
+];
+let sectors=[];sectorDefs.forEach(d=>{for(let i=0;i<d.count;i++)sectors.push({...d});});
 let bets={},roundState='idle',timerInterval=null,rotation=0;
 const slice=360/54;
 function buildWheel(){
-let stops=[];
-sectors.forEach((s,i)=>stops.push(`${s.color} ${i*slice}deg ${(i+1)*slice}deg`));
+let stops=[];sectors.forEach((s,i)=>stops.push(`${s.color} ${i*slice}deg ${(i+1)*slice}deg`));
 $('wheel').style.background=`conic-gradient(from 0deg,${stops.join(',')})`;
-sectors.forEach((s,i)=>{
-let label=document.createElement('div');label.className='wheelLabel';
-let angle=(i+.5)*slice;
-label.style.setProperty('--a',angle+'deg');
-label.style.setProperty('--b',(-angle)+'deg');
-label.style.setProperty('--r','38%');
-label.textContent=s.name==='COIN FLIP'?'CF':s.name==='CASH HUNT'?'CH':s.name==='PACHINKO'?'P':s.name==='CRAZY TIME'?'CT':s.name;
-$('wheel').appendChild(label);
-});
+sectors.forEach((s,i)=>{let label=document.createElement('div');label.className='wheelLabel';let angle=(i+.5)*slice;label.style.setProperty('--a',angle+'deg');label.style.setProperty('--b',(-angle)+'deg');label.style.setProperty('--r','38%');label.textContent=s.name==='COIN FLIP'?'CF':s.name==='CASH HUNT'?'CH':s.name==='PACHINKO'?'P':s.name==='CRAZY TIME'?'CT':s.name;$('wheel').appendChild(label);});
 }
-function openCrazy(){
-$('crazyScreen').classList.add('show');
-if(roundState==='idle')prepareRound();
-}
-function closeCrazy(){
-if(roundState==='betting'||roundState==='spinning'){navToast('Дождитесь завершения раунда');return}
-$('crazyScreen').classList.remove('show');
-}
-function prepareRound(){
-bets={};roundState='idle';
-$('statusText').textContent='Сделайте первую ставку, чтобы начать раунд';
-$('timer').textContent='10';
-$('roundMessage').textContent='Выберите сектор и укажите сумму';
-$('resultBox').style.display='none';$('resultBox').textContent='';
-renderBets();updateTotals();
-}
+function openCrazy(){$('crazyScreen').classList.add('show');if(roundState==='idle')prepareRound();}
+function closeCrazy(){if(roundState==='betting'||roundState==='spinning'){navToast('Дождитесь завершения раунда');return;}$('crazyScreen').classList.remove('show');}
+function prepareRound(){bets={};roundState='idle';$('statusText').textContent='Сделайте первую ставку, чтобы начать раунд';$('timer').textContent='10';$('roundMessage').textContent='Выберите сектор и укажите сумму';$('resultBox').style.display='none';$('resultBox').textContent='';renderBets();updateTotals();}
 function renderBets(){
-$('betGrid').innerHTML='';
-sectorDefs.forEach(d=>{
-let card=document.createElement('div');card.className='betCard';
-let name=document.createElement('div');name.className='betName';name.textContent=d.name;
-let input=document.createElement('input');input.type='number';input.inputMode='numeric';input.min='100';input.max='1000000';input.step='100';input.placeholder='Сумма 💎';input.id='bet_'+d.name.replaceAll(' ','_');
-let button=document.createElement('button');button.textContent='Поставить';
-button.disabled=roundState==='spinning';
-button.onclick=()=>placeBet(d.name,input.value);
-card.append(name,input,button);$('betGrid').appendChild(card);
-});
+$('betGrid').innerHTML='';sectorDefs.forEach(d=>{let card=document.createElement('div');card.className='betCard';let name=document.createElement('div');name.className='betName';name.textContent=d.name;let input=document.createElement('input');input.type='number';input.inputMode='numeric';input.min='100';input.max='1000000';input.step='100';input.placeholder='Сумма 💎';input.id='bet_'+d.name.replaceAll(' ','_');let button=document.createElement('button');button.textContent='Поставить';button.disabled=roundState==='spinning';button.onclick=()=>placeBet(d.name,input.value);card.append(name,input,button);$('betGrid').appendChild(card);});
 }
-function totalBets(){return Object.values(bets).reduce((a,b)=>a+b,0)}
-function updateTotals(){
-$('totalBet').textContent=totalBets().toLocaleString('ru-RU')+' 💎';
-$('crazyBalance').textContent=balance.toLocaleString('ru-RU');
-}
+function totalBets(){return Object.values(bets).reduce((a,b)=>a+b,0);}
+function updateTotals(){$('totalBet').textContent=totalBets().toLocaleString('ru-RU')+' 💎';$('crazyBalance').textContent=balance.toLocaleString('ru-RU');}
 function placeBet(name,value){
-if(roundState==='spinning'){navToast('Ставки закрыты');return}
-let amount=Number(value);
-if(!Number.isInteger(amount)||amount<100||amount>1000000){navToast('Ставка: от 100 до 1 000 000 💎');return}
-let old=bets[name]||0,extra=amount;
-if(old+amount>1000000){navToast('Максимум на сектор — 1 000 000 💎');return}
-if(totalBets()+extra>balance){navToast('Недостаточно 💎 на балансе');return}
-bets[name]=old+amount;
-balance-=amount;saveBalance();updateTotals();
-let input=$('bet_'+name.replaceAll(' ','_'));if(input)input.value='';
-$('roundMessage').textContent='Ставка принята: '+name+' — '+amount.toLocaleString('ru-RU')+' 💎';
-if(roundState==='idle')startCountdown();
-renderBets();
+if(roundState==='spinning'){navToast('Ставки закрыты');return;}
+let amount=Number(value);if(!Number.isInteger(amount)||amount<100||amount>1000000){navToast('Ставка: от 100 до 1 000 000 💎');return;}
+let old=bets[name]||0;if(old+amount>1000000){navToast('Максимум на сектор — 1 000 000 💎');return;}
+if(totalBets()+amount>balance){navToast('Недостаточно 💎 на балансе');return;}
+bets[name]=old+amount;balance-=amount;saveBalance();updateTotals();let input=$('bet_'+name.replaceAll(' ','_'));if(input)input.value='';$('roundMessage').textContent='Ставка принята: '+name+' — '+amount.toLocaleString('ru-RU')+' 💎';if(roundState==='idle')startCountdown();renderBets();
 }
-function startCountdown(){
-roundState='betting';let left=10;
-$('statusText').textContent='Ставки принимаются';
-$('timer').textContent=left;
-timerInterval=setInterval(()=>{
-left--;$('timer').textContent=left;
-if(left<=0){clearInterval(timerInterval);startSpin()}
-},1000);
-}
+function startCountdown(){roundState='betting';let left=10;$('statusText').textContent='Ставки принимаются';$('timer').textContent=left;timerInterval=setInterval(()=>{left--;$('timer').textContent=left;if(left<=0){clearInterval(timerInterval);startSpin();}},1000);}
 function startSpin(){
-if(totalBets()===0){roundState='idle';$('statusText').textContent='Нет ставок — колесо не вращается';return}
-roundState='spinning';renderBets();
-$('statusText').textContent='Ставки закрыты! Колесо вращается…';
-$('roundMessage').textContent='Удачи!';
-const winnerIndex=Math.floor(Math.random()*sectors.length);
-const winner=sectors[winnerIndex];
-const target=360*7-(winnerIndex+.5)*slice;
-rotation=target;
-$('wheel').style.transform=`rotate(${rotation}deg)`;
-setTimeout(()=>finishRound(winner),7200);
+if(totalBets()===0){roundState='idle';$('statusText').textContent='Нет ставок — колесо не вращается';return;}
+roundState='spinning';renderBets();$('statusText').textContent='Ставки закрыты! Колесо вращается…';$('roundMessage').textContent='Удачи!';
+const winnerIndex=Math.floor(Math.random()*sectors.length),winner=sectors[winnerIndex],target=360*7-(winnerIndex+.5)*slice;rotation=target;$('wheel').style.transform=`rotate(${rotation}deg)`;setTimeout(()=>finishRound(winner),7200);
 }
 function finishRound(winner){
 let won=0,description='';
-if(winner.bonus){
-won=bets[winner.name]||0;
-description='Бонусный сектор '+winner.name+'. В этой демо-версии ставка на выигравший бонусный сектор возвращена. Полноценный бонусный раунд будет добавлен отдельно.';
-}else{
-won=(bets[winner.name]||0)*winner.mult;
-description='Выпал сектор '+winner.name+'. Множитель ×'+winner.mult+'.';
-}
-balance+=won;saveBalance();
-let net=won-totalBets();
-$('statusText').textContent='Раунд завершён';
-$('timer').textContent='🏆';
-$('roundMessage').textContent=description;
-$('resultBox').style.display='block';
-$('resultBox').textContent=(won>0?'Выплата: ':'Выплата: ')+won.toLocaleString('ru-RU')+' 💎. '+(net>=0?'Результат +':'Результат ')+net.toLocaleString('ru-RU')+' 💎';
-roundState='finished';renderBets();
+if(winner.bonus){won=bets[winner.name]||0;description='Бонусный сектор '+winner.name+'. Ставка на этот сектор возвращена в этой версии.';}
+else{won=(bets[winner.name]||0)*winner.mult;description='Выпал сектор '+winner.name+'. Множитель ×'+winner.mult+'.';}
+balance+=won;saveBalance();let net=won-totalBets();$('statusText').textContent='Раунд завершён';$('timer').textContent='🏆';$('roundMessage').textContent=description;$('resultBox').style.display='block';$('resultBox').textContent='Выплата: '+won.toLocaleString('ru-RU')+' 💎. Результат '+(net>=0?'+':'')+net.toLocaleString('ru-RU')+' 💎';roundState='finished';renderBets();
 }
 buildWheel();saveBalance();render();prepareRound();
 </script>
